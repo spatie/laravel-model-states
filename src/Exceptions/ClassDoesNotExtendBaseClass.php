@@ -37,8 +37,8 @@ class ClassDoesNotExtendBaseClass extends InvalidConfig implements ProvidesSolut
     public function getSolution(): Solution
     {
         $documentationLinks = Str::endsWith($this->baseClass, 'State')
-            ? ['Configuring states' => 'https://docs.spatie.be/laravel-model-states/v1/working-with-states/01-configuring-states/']
-            : ['Custom transition classes' => 'https://docs.spatie.be/laravel-model-states/v1/working-with-transitions/02-custom-transition-classes/'];
+            ? ['Configuring states' => 'https://spatie.be/docs/laravel-model-states/v1/working-with-states/01-configuring-states/']
+            : ['Custom transition classes' => 'https://spatie.be/docs/laravel-model-states/v1/working-with-transitions/02-custom-transition-classes/'];
 
         return BaseSolution::create('')
             ->setSolutionDescription("Make sure that `{$this->class}` extends `{$this->baseClass}`")

@@ -42,7 +42,7 @@ class UnknownState extends InvalidConfig implements ProvidesSolution
         return BaseSolution::create('The state field is unknown')
             ->setSolutionDescription("Add the `{$this->field}` field to the `config` method inside `{$this->expectedBaseStateClass}`")
             ->setDocumentationLinks([
-                'Configuring states' => 'https://docs.spatie.be/laravel-model-states/v1/working-with-states/01-configuring-states/',
+                'Configuring states' => 'https://spatie.be/docs/laravel-model-states/v1/working-with-states/01-configuring-states/',
             ]);
     }
 }

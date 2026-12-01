@@ -63,7 +63,7 @@ class TransitionNotFound extends CouldNotPerformTransition implements ProvidesSo
         return BaseSolution::create('Transition not found')
             ->setSolutionDescription("Register the transition in `{$this->modelClass}::registerStates()`")
             ->setDocumentationLinks([
-                'Configuring transitions' => 'https://docs.spatie.be/laravel-model-states/v1/working-with-transitions/01-configuring-transitions/',
+                'Configuring transitions' => 'https://spatie.be/docs/laravel-model-states/v1/working-with-transitions/01-configuring-transitions/',
             ]);
     }
 }
