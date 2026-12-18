@@ -41,6 +41,12 @@ class ValidStateRule implements ValidationRule
             return;
         }
 
+        if (is_array($value) || is_bool($value)) {
+            $fail('This value is invalid');
+
+            return;
+        }
+
         $stateClass = $this->baseStateClass::resolveStateClass($value);
 
         if(! is_subclass_of($stateClass, $this->baseStateClass)) {
