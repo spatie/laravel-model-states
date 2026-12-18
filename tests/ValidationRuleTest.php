@@ -34,3 +34,15 @@ it('nullable validation', function () {
         ['state' => $rule]
     )->fails())->toBeFalse();
 });
+
+it('fails validation for values that are not a state name', function (mixed $value) {
+    $rule = new ValidStateRule(ModelState::class);
+
+    expect(Validator::make(
+        ['state' => $value],
+        ['state' => $rule]
+    )->fails())->toBeTrue();
+})->with([
+    'array' => [[StateA::getMorphClass()]],
+    'true' => [true],
+]);

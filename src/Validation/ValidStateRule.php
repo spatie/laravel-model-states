@@ -4,6 +4,7 @@ namespace Spatie\ModelStates\Validation;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Spatie\ModelStates\State;
 
 class ValidStateRule implements ValidationRule
 {
@@ -38,6 +39,12 @@ class ValidStateRule implements ValidationRule
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if ($this->nullable && $value === null) {
+            return;
+        }
+
+        if (! is_string($value) && ! is_int($value) && ! $value instanceof State) {
+            $fail('This value is invalid');
+
             return;
         }
 
