@@ -2,6 +2,18 @@
 
 All notable changes to `laravel-model-states` will be documented in this file (#188)
 
+## 2.14.4 - 2026-12-18
+
+### What changed
+
+* Fix `ValidStateRule` to reject array and boolean inputs with a validation error, avoiding array TypeErrors and the incorrect acceptance of `true` (#314). Thanks to @codemaster844 for the fix.
+* Preserve existing validation support for state class names, morph names, numeric aliases (including floats), state instances, and stringable class names.
+* Update documentation links and expand the test matrix to PHP 8.6.
+
+No public API or runtime dependency requirement changes.
+
+**Full changelog**: https://github.com/spatie/laravel-model-states/compare/2.14.3...2.14.4
+
 ## 2.14.3 - 2026-11-04
 
 ### What’s Changed
@@ -18,7 +30,7 @@ No public API, PHP/Laravel requirement or dependency changes.
 
 ### What's Changed
 
-* Bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/spatie/laravel-model-states/pull/309
+* Bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/laravel-model-states/pull/309
 * feat: implement Stringable interface on abstract State class by @maartenpaauw in https://github.com/spatie/laravel-model-states/pull/310
 
 **Full Changelog**: https://github.com/spatie/laravel-model-states/compare/2.14.1...2.14.2
@@ -27,7 +39,7 @@ No public API, PHP/Laravel requirement or dependency changes.
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 1 to 3 by @dependabot[bot] in https://github.com/spatie/laravel-model-states/pull/305
+* Bump dependabot/fetch-metadata from 1 to 3 by @dependabot\[bot\] in https://github.com/spatie/laravel-model-states/pull/305
 * Fix PHP 8.5 regression writing raw state FQN for aliased defaults by @freekmurze in https://github.com/spatie/laravel-model-states/pull/308
 
 **Full Changelog**: https://github.com/spatie/laravel-model-states/compare/2.14.0...2.14.1
@@ -60,9 +72,9 @@ No public API, PHP/Laravel requirement or dependency changes.
 
 * Update issue template by @AlexVanderbist in https://github.com/spatie/laravel-model-states/pull/292
 * Improve punctuation for clarity in transition handling by @runofthemill in https://github.com/spatie/laravel-model-states/pull/296
-* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot[bot] in https://github.com/spatie/laravel-model-states/pull/294
+* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/laravel-model-states/pull/294
 * Update transition delimiter from '-' to '->' in StateConfig  by @lukas-staab in https://github.com/spatie/laravel-model-states/pull/300
-* Bump actions/checkout from 4 to 6 by @dependabot[bot] in https://github.com/spatie/laravel-model-states/pull/298
+* Bump actions/checkout from 4 to 6 by @dependabot\[bot\] in https://github.com/spatie/laravel-model-states/pull/298
 
 ### New Contributors
 
@@ -89,7 +101,7 @@ No public API, PHP/Laravel requirement or dependency changes.
 ### What's Changed
 
 * Add the field property to StateChanged event by @aabadawy in https://github.com/spatie/laravel-model-states/pull/286
-* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot[bot] in https://github.com/spatie/laravel-model-states/pull/283
+* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot\[bot\] in https://github.com/spatie/laravel-model-states/pull/283
 * Add `transitionableStateInstances()`  method to get state objects for all transitionable states by @A909M in https://github.com/spatie/laravel-model-states/pull/285
 * feat: support custom transition constructors extending DefaultTransit… by @zayedadel in https://github.com/spatie/laravel-model-states/pull/284
 
@@ -111,7 +123,7 @@ No public API, PHP/Laravel requirement or dependency changes.
 
 ### What's Changed
 
-* use laravel [validationRule] interface instead of [Rule] deprecated interface by @aabadawy in https://github.com/spatie/laravel-model-states/pull/276
+* use laravel \[validationRule\] interface instead of \[Rule\] deprecated interface by @aabadawy in https://github.com/spatie/laravel-model-states/pull/276
 
 ### New Contributors
 
@@ -183,8 +195,8 @@ No public API, PHP/Laravel requirement or dependency changes.
 
 ### What's Changed
 
-* [docs] Fix documentation badges by @maartenpaauw in https://github.com/spatie/laravel-model-states/pull/254
-* [docs] Add generic docblock to code snippet by @maartenpaauw in https://github.com/spatie/laravel-model-states/pull/253
+* \[docs\] Fix documentation badges by @maartenpaauw in https://github.com/spatie/laravel-model-states/pull/254
+* \[docs\] Add generic docblock to code snippet by @maartenpaauw in https://github.com/spatie/laravel-model-states/pull/253
 * Fix missing namespace in phpdoc by @conorjmurphy in https://github.com/spatie/laravel-model-states/pull/255
 * Update 01-introduction.md by @StreetYo in https://github.com/spatie/laravel-model-states/pull/257
 * docs: update 03-listing-states.md improve use statements by @mmachatschek in https://github.com/spatie/laravel-model-states/pull/261
