@@ -2,6 +2,17 @@
 
 All notable changes to `laravel-model-states` will be documented in this file (#188)
 
+## 2.14.5 - 2026-12-23
+
+### What changed
+
+* Fix cached model attribute defaults overwriting stored states or nulls during hydration (#315). Thanks to @TosunDebug for the fix and @ragulka for reporting the issue.
+* Add regression coverage for both cast declarations, serialization, and saving unrelated attributes without changing the stored state.
+
+New-model defaults and explicit constructor states remain supported. No public API or dependency requirement changes.
+
+**Full changelog**: https://github.com/spatie/laravel-model-states/compare/2.14.4...2.14.5
+
 ## 2.14.4 - 2026-12-18
 
 ### What changed
