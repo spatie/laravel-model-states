@@ -152,7 +152,7 @@ trait HasStates
     private function setStateDefaults(): void
     {
         foreach ($this->getStateConfigs() as $field => $stateConfig) {
-            if ($this->{$field} !== null) {
+            if (($this->attributes[$field] ?? null) !== null) {
                 continue;
             }
 
