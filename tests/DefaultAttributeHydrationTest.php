@@ -1,47 +1,60 @@
 <?php
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Spatie\ModelStates\Tests\Dummy\AliasedModelStates\AliasedModelState;
 use Spatie\ModelStates\Tests\Dummy\AliasedModelStates\Approved;
 use Spatie\ModelStates\Tests\Dummy\AliasedModelStates\Pending;
+use Spatie\ModelStates\Tests\Dummy\TestModel;
 use Spatie\ModelStates\Tests\Dummy\TestModelWithAliasedDefaultCastsMethod;
 
-it('preserves a stored state when the model declares an attribute default', function () {
-    $prototype = new class extends TestModelWithAliasedDefaultCastsMethod {
+dataset('models with attribute defaults', [
+    'casts method' => fn () => new class extends TestModelWithAliasedDefaultCastsMethod {
         protected $attributes = ['state' => 'pending'];
-    };
+    },
+    'casts property' => fn () => new class extends TestModel {
+        protected $attributes = ['state' => 'pending'];
 
-    DB::table('test_models')->insert(['id' => 1, 'state' => 'approved']);
+        protected $casts = [
+            'state' => AliasedModelState::class,
+        ];
+    },
+]);
+
+it('preserves the stored state when hydrating and saving another attribute', function (Model $prototype, ?string $storedState) {
+    DB::table('test_models')->insert(['id' => 1, 'state' => $storedState]);
 
     $model = $prototype->newQuery()->findOrFail(1);
 
-    expect($model->state)->toBeInstanceOf(Approved::class)
-        ->and($model->getRawOriginal('state'))->toBe('approved');
-});
+    if ($storedState === null) {
+        expect($model->state)->toBeNull();
+    }
 
-it('preserves a stored null when the model declares an attribute default', function () {
-    $prototype = new class extends TestModelWithAliasedDefaultCastsMethod {
-        protected $attributes = ['state' => 'pending'];
-    };
+    if ($storedState !== null) {
+        expect($model->state)->toBeInstanceOf(Approved::class);
+    }
 
-    DB::table('test_models')->insert(['id' => 1, 'state' => null]);
+    expect($model->getRawOriginal('state'))->toBe($storedState)
+        ->and($model->isDirty('state'))->toBeFalse()
+        ->and($model->toArray()['state'])->toBe($storedState);
 
-    $model = $prototype->newQuery()->findOrFail(1);
+    $model->message = 'Updated without changing state';
+    $model->save();
 
-    expect($model->state)->toBeNull()
-        ->and($model->getRawOriginal('state'))->toBeNull();
-});
+    $this->assertDatabaseHas('test_models', [
+        'id' => 1,
+        'state' => $storedState,
+        'message' => 'Updated without changing state',
+    ]);
+})->with('models with attribute defaults')->with(['approved', null]);
 
-it('retains an attribute default on a new model and accepts an explicit state', function () {
-    $prototype = new class extends TestModelWithAliasedDefaultCastsMethod {
-        protected $attributes = ['state' => 'pending'];
-    };
-
+it('retains an attribute default on a new model and accepts an explicit state', function (Model $prototype) {
     expect($prototype->state)->toBeInstanceOf(Pending::class);
 
     $explicit = new ($prototype::class)(['state' => 'approved']);
 
     expect($explicit->state)->toBeInstanceOf(Approved::class);
-});
+})->with('models with attribute defaults');
 
 it('hydrates a stored state without an attribute default', function () {
     DB::table('test_models')->insert(['id' => 1, 'state' => 'approved']);
@@ -51,19 +64,16 @@ it('hydrates a stored state without an attribute default', function () {
     expect($model->state)->toBeInstanceOf(Approved::class);
 });
 
-it('preserves a stored state with casts declared as a property', function () {
-    $prototype = new class extends \Spatie\ModelStates\Tests\Dummy\TestModel {
-        protected $attributes = ['state' => 'pending'];
-
-        protected $casts = [
-            'state' => \Spatie\ModelStates\Tests\Dummy\AliasedModelStates\AliasedModelState::class,
-        ];
+it('does not replace a stored pending state with an approved attribute default', function () {
+    $prototype = new class extends TestModelWithAliasedDefaultCastsMethod {
+        protected $attributes = ['state' => 'approved'];
     };
 
-    DB::table('test_models')->insert(['id' => 1, 'state' => 'approved']);
+    DB::table('test_models')->insert(['id' => 1, 'state' => 'pending']);
 
     $model = $prototype->newQuery()->findOrFail(1);
 
-    expect($model->state)->toBeInstanceOf(Approved::class)
-        ->and($model->getRawOriginal('state'))->toBe('approved');
+    expect($model->state)->toBeInstanceOf(Pending::class)
+        ->and($model->getRawOriginal('state'))->toBe('pending')
+        ->and($model->isDirty('state'))->toBeFalse();
 });
