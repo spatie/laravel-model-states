@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Event;
+use Spatie\ModelStates\DefaultTransition;
 use Spatie\ModelStates\Exceptions\InvalidConfig;
 use Spatie\ModelStates\Tests\Dummy\AllowAllTransitionsStateWithNoRegisteredStates;
 use Spatie\ModelStates\Events\StateChanged;
@@ -9,6 +10,8 @@ use Spatie\ModelStates\Tests\Dummy\CustomEventModelState\CustomEventModelStateB;
 use Spatie\ModelStates\Tests\Dummy\CustomEventModelState\CustomInvalidEventModelStateB;
 use Spatie\ModelStates\Tests\Dummy\CustomEventModelState\CustomInvalidStateChangedEvent;
 use Spatie\ModelStates\Tests\Dummy\CustomEventModelState\CustomStateChangedEvent;
+use Spatie\ModelStates\Tests\Dummy\CustomEventModelState\IndirectCustomEventModelStateA;
+use Spatie\ModelStates\Tests\Dummy\CustomEventModelState\IndirectCustomStateChangedEvent;
 use Spatie\ModelStates\Tests\Dummy\ModelStates\ModelState;
 use Spatie\ModelStates\Tests\Dummy\ModelStates\StateA;
 use Spatie\ModelStates\Tests\Dummy\ModelStates\StateB;
@@ -314,6 +317,34 @@ it('can emit a custom state changed event', function () {
     $model->state->transitionTo(CustomEventModelStateB::class);
 
     Event::assertDispatched(CustomStateChangedEvent::class);
+});
+
+it('can emit an indirectly inherited custom state changed event', function () {
+    Event::fake();
+
+    $model = TestModelCustomEvent::create([
+        'state' => IndirectCustomEventModelStateA::class,
+    ]);
+    $initialState = $model->state;
+
+    $result = $initialState->transitionTo(CustomEventModelStateB::class);
+
+    expect($result)->toBe($model)
+        ->and($model->fresh()->state)->toBeInstanceOf(CustomEventModelStateB::class);
+
+    Event::assertDispatchedTimes(IndirectCustomStateChangedEvent::class, 1);
+    Event::assertDispatched(IndirectCustomStateChangedEvent::class, function (IndirectCustomStateChangedEvent $event) use ($model, $initialState) {
+        expect($event->initialState)->toBe($initialState)
+            ->and($event->finalState)->toBe($model->state)
+            ->and($event->transition)->toBeInstanceOf(DefaultTransition::class)
+            ->and($event->model)->toBe($model)
+            ->and($event->field)->toBe('state');
+
+        return true;
+    });
+
+    Event::assertNotDispatched(CustomStateChangedEvent::class);
+    Event::assertNotDispatched(StateChanged::class);
 });
 
 it('emits the standard state changed event', function () {

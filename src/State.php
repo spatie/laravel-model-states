@@ -191,7 +191,7 @@ abstract class State implements Castable, JsonSerializable, Stringable
 
         $stateChangedEvent = $this->stateConfig->stateChangedEvent;
 
-        if ($stateChangedEvent !== StateChanged::class && get_parent_class($stateChangedEvent) !== StateChanged::class) {
+        if ($stateChangedEvent !== StateChanged::class && ! is_subclass_of($stateChangedEvent, StateChanged::class)) {
             throw ClassDoesNotExtendBaseClass::make($stateChangedEvent, StateChanged::class);
         }
 
