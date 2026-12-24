@@ -2,6 +2,10 @@
 
 All notable changes to `laravel-model-states` will be documented in this file (#188)
 
+## 2.14.7 - 2026-12-24
+
+Fix state resolution to prefer exact registered string names, so states named `1` and `01` retain distinct identities. Factories, equality checks and casts now agree. Integer inputs and strings without an exact registered match retain their existing loose comparison fallback. Thanks to @TosunDebug for #317. No public signature or dependency requirement changes.
+
 ## 2.14.6 - 2026-12-24
 
 ### What changed
