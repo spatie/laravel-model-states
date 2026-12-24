@@ -34,6 +34,10 @@ $payment = Payment::create([
 
 The state value will still be saved as `paid` in the database.
 
+## Numeric names
+
+String names are resolved by their exact registered value first. If different states use `'1'` and `'01'`, resolving `'1'` or passing it to `PaymentState::make('1', $payment)` selects the state named `'1'`. Non-string values and strings without an exact match retain loose comparison for compatibility with numeric database values.
+
 ## Resolving states from the database
 
 There's one caveat if you're using custom names: you'll need to make sure they can be resolved back from the database. In order to do so, the package requires you to keep the abstract state class and its concrete implementations together in the same directory, which allows them to be resolved automatically.

@@ -85,7 +85,13 @@ abstract class State implements Castable, JsonSerializable, Stringable
             return get_class($state);
         }
 
-        foreach (static::getStateMapping() as $stateClass) {
+        $stateMapping = static::getStateMapping();
+
+        if (is_string($state) && isset($stateMapping[$state]) && class_exists($stateMapping[$state])) {
+            return $stateMapping[$state];
+        }
+
+        foreach ($stateMapping as $stateClass) {
             if (! class_exists($stateClass)) {
                 continue;
             }
