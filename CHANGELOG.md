@@ -2,6 +2,17 @@
 
 All notable changes to `laravel-model-states` will be documented in this file (#188)
 
+## 2.14.6 - 2026-12-24
+
+### What changed
+
+* Fix custom `StateChanged` events being rejected when they extend the base event through an intermediate subclass (#316). Thanks to @TosunDebug for the fix and regression coverage.
+* Document custom events and indirect inheritance.
+
+Transition timing, event payloads, and validation of unrelated event classes remain unchanged. No public API or dependency requirement changes.
+
+**Full changelog**: https://github.com/spatie/laravel-model-states/compare/2.14.5...2.14.6
+
 ## 2.14.5 - 2026-12-23
 
 ### What changed
